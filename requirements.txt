@@ -3,6 +3,7 @@ langchain-core
 langchain-community
 langchain-groq
 langchain-text-splitters
+langchain-huggingface
 langgraph
 groq
 faiss-cpu
@@ -11,3 +12,4 @@ pydantic
 python-dotenv
 tavily-python
 langchain-tavily
+sentence-transformers
