@@ -53,5 +53,8 @@
 
 Step-1:
 
+- we are using FAISS as vector db for demonstration purpose.
+- for production, we will use pinecone, etc
+
 
 
