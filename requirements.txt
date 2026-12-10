@@ -13,3 +13,4 @@ python-dotenv
 tavily-python
 langchain-tavily
 sentence-transformers
+ipykernel
