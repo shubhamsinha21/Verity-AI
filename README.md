@@ -1,18 +1,34 @@
-# NEXUS — Self-RAG Document Assistant
+# Verity AI — Self-RAG Document Assistant
 
-An AI-powered document assistant built with **LangGraph, Retrieval-Augmented Generation (RAG), FAISS, and Groq LLMs**.
+An AI-powered document assistant built using **LangGraph, Retrieval-Augmented Generation (RAG), FAISS, and Groq LLMs**.
 
-NEXUS demonstrates a Self-RAG-inspired architecture that goes beyond basic document retrieval by evaluating document relevance, checking answer support, assessing answer usefulness, and rewriting queries when necessary.
+Verity AI demonstrates a Self-RAG-inspired architecture that goes beyond basic document retrieval by evaluating document relevance, verifying answer support, assessing answer usefulness, and rewriting queries when necessary.
 
-The project is designed as an AI engineering concept showcase, demonstrating retrieval orchestration, answer verification, and execution observability.
+The project is an AI engineering concept showcase focused on building observable, evidence-grounded document question-answering workflows.
 
 ---
 
-## Overview
+## Application Preview
 
-Traditional RAG applications retrieve relevant document chunks and pass them directly to an LLM to generate an answer.
+![Verity AI Application UI](images/UI.png)
 
-NEXUS introduces additional evaluation stages into this workflow:
+Verity AI provides an interactive interface for asking questions about company documents while making the underlying retrieval and evaluation workflow visible.
+
+---
+
+## Why Not Just Simple RAG?
+
+Traditional RAG retrieves relevant document chunks and passes them to an LLM to generate an answer. However, retrieved information may not always be relevant or sufficient to support the generated response.
+
+![Limitations of Simple RAG](images/problem-simple-rag.png)
+
+Verity AI addresses these limitations through additional evaluation stages inspired by the Self-RAG approach.
+
+## Self-RAG Architecture
+
+![Self-RAG Architecture](images/self-rag-architecture.png)
+
+The workflow introduces multiple evaluation stages:
 
 - **Retrieval Decision:** Determines whether a question requires document retrieval.
 - **Document Relevance:** Evaluates whether retrieved chunks are relevant to the question.
@@ -24,58 +40,13 @@ NEXUS introduces additional evaluation stages into this workflow:
 
 The workflow is orchestrated using LangGraph.
 
-## Architecture
+## LangGraph Execution Graph
 
-```text
-                    User Question
-                          |
-                          v
-                  Decide Retrieval
-                          |
-                 +--------+--------+
-                 |                 |
-              No Retrieval      Retrieval
-                 |                 |
-                 v                 v
-           Direct Answer       Retrieve Documents
-                 |                 |
-                 |                 v
-                 |          Check Relevance
-                 |                 |
-                 |          +------+------+
-                 |          |             |
-                 |       Relevant      Not Relevant
-                 |          |             |
-                 |          v             v
-                 |     Generate       Rewrite Query
-                 |      Answer             |
-                 |          |              |
-                 |          v              |
-                 |       IsSUP <-----------+
-                 |          |
-                 |     +----+----+
-                 |     |         |
-                 |  Supported  Not Supported
-                 |     |         |
-                 |     v         v
-                 |   IsUSE    Revise Answer
-                 |     |         |
-                 |     |         +--> IsSUP
-                 |     |
-                 |  +--+--+
-                 |  |     |
-                 | Useful Not Useful
-                 |  |     |
-                 |  v     v
-                 | END  Rewrite Query
-                 |        |
-                 +--------+
-                          |
-                          v
-                     Final Answer
-```
+![Verity AI LangGraph Execution Graph](images/self-rag.png)
 
-*Conceptual overview of the Self-RAG execution workflow.*
+The graph illustrates the nodes and conditional transitions responsible for retrieval, relevance evaluation, answer generation, verification, revision, and query rewriting.
+
+---
 
 ## Key Features
 
@@ -98,6 +69,7 @@ The workflow is orchestrated using LangGraph.
 - Query rewriting and bounded retries.
 
 ### 4. Execution Observability
+
 The Streamlit interface provides visibility into the retrieval and generation process, including:
 - Retrieval decisions.
 - Retrieved and relevant chunks.
@@ -106,6 +78,7 @@ The Streamlit interface provides visibility into the retrieval and generation pr
 - Source document references.
 
 ### 5. Evaluation Pipeline
+
 Includes a sample evaluation dataset covering:
 - Grounded document-based questions.
 - Questions without supporting document evidence.
@@ -135,7 +108,7 @@ The evaluation runner records execution outcomes, retrieval accuracy, keyword co
 ## Project Structure
 
 ```text
-NEXUS/
+Verity-AI/
 │
 ├── backend/
 │   ├── config.py
@@ -157,6 +130,10 @@ NEXUS/
 │   └── evaluation_report.json
 │
 ├── images/
+│   ├── UI.png
+│   ├── problem-simple-rag.png
+│   ├── self-rag-architecture.png
+│   └── self-rag.png
 │
 ├── app.py
 ├── test_backend.py
@@ -177,7 +154,7 @@ NEXUS/
 
 ### Prerequisites
 
-- Python 3.10 or later (use the version specified in `.python-version` if available).
+- Python 3.10 or later (use the version specified in `.python-version`).
 - A Groq API key.
 - Git.
 
@@ -191,10 +168,11 @@ cd YOUR_PROJECT_DIRECTORY
 ### 2. Create a Virtual Environment
 
 ```bash
-python -m venv .venv 
+python -m venv .venv
 ```
 
-**or**
+**Or**
+
 ```bash
 uv venv .venv
 ```
@@ -247,7 +225,7 @@ The application will open in your browser.
 
 ## Running Evaluation
 
-NEXUS includes a sample evaluation dataset and an evaluation runner.
+Verity AI includes a sample evaluation dataset and an evaluation runner.
 
 Run:
 
@@ -291,7 +269,7 @@ These scripts check backend loading, graph initialization, node imports, and pro
 
 ## Current Scope and Limitations
 
-NEXUS is a **concept showcase**, not a production-ready document management platform.
+Verity AI is a **concept showcase**, not a production-ready document management platform.
 
 Current limitations:
 
@@ -308,7 +286,7 @@ To include additional PDFs, place them in the `documents/` directory and restart
 
 ## What This Project Demonstrates
 
-NEXUS demonstrates practical implementation of:
+Verity AI demonstrates practical implementation of:
 
 - LangGraph-based agentic workflows.
 - Retrieval-Augmented Generation.
@@ -318,10 +296,4 @@ NEXUS demonstrates practical implementation of:
 - Query rewriting and retry orchestration.
 - Execution tracing and evaluation.
 
-The focus is on understanding and implementing the internal workflow of a Self-RAG-inspired system rather than simply building a basic chatbot over PDFs.
-
----
-
-## Author
-
-Developed as an AI engineering portfolio project.
+The focus is on understanding and
