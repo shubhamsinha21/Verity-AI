@@ -20,5 +20,6 @@ dependencies = [
     "pypdf>=7.3.1",
     "python-dotenv>=1.2.4",
     "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
     "tavily-python>=0.8.5",
 ]

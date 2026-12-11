@@ -1,11 +1,18 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
+# Environment
+venv/
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Vector database
+vectorstore/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.DS_Store
