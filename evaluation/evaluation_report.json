@@ -1,0 +1,636 @@
+{
+    "project": "NEXUS - Self-RAG Document Assistant",
+    "total_tests": 8,
+    "metrics": {
+        "total_tests": 8,
+        "successful_tests": 8,
+        "failed_tests": 0,
+        "retrieval_accuracy": 100.0,
+        "retrieval_tests_evaluated": 8,
+        "outcome_match_accuracy": 87.5,
+        "outcome_tests_evaluated": 8,
+        "average_keyword_coverage": 100.0,
+        "keyword_tests_evaluated": 6,
+        "fully_supported_answers": 5,
+        "useful_answers": 5,
+        "manual_review_cases": 1
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "What are the products listed by Texla?",
+            "status": "success",
+            "expected_retrieval": true,
+            "actual_retrieval": true,
+            "retrieval_correct": true,
+            "expected_outcome": "grounded_answer",
+            "observed_outcome": "grounded_answer",
+            "outcome_correct": true,
+            "answer": "Texla’s product lineup includes:\n\n- **Texla Desk** – a cloud‑based customer‑support inbox with ticket assignment, shared replies, tags, and basic reporting.  \n- **Texla Flow** – a no‑code workflow‑automation tool.  \n- **Texla Insight** – a reporting/analytics solution for operational performance.  \n- **Texla Connect API** – an integration API for technical customers.",
+            "retrieved_chunks": 4,
+            "relevant_chunks": 4,
+            "issup": "fully_supported",
+            "isuse": "useful",
+            "retries": 0,
+            "rewrite_tries": 0,
+            "keyword_coverage": 100.0,
+            "matched_keywords": [
+                "Texla Desk",
+                "Texla Flow",
+                "Texla Insight",
+                "Texla Connect API"
+            ],
+            "missing_keywords": [],
+            "sources": [
+                {
+                    "filename": "Texla_Product_and_Pricing.pdf",
+                    "page": 1
+                },
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 2
+                },
+                {
+                    "filename": "Texla_Product_and_Pricing.pdf",
+                    "page": 0
+                },
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 1
+                }
+            ],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": true
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 4
+                    }
+                },
+                {
+                    "node": "generate_from_context",
+                    "details": {
+                        "answer_preview": "Texla’s product lineup includes:\n\n- **Texla Desk** – a cloud‑based customer‑support inbox with ticket assignment, shared replies, tags, and basic reporting.  \n- **Texla Flow** – a no‑code workflow‑aut"
+                    }
+                },
+                {
+                    "node": "is_sup",
+                    "details": {
+                        "issup": "fully_supported"
+                    }
+                },
+                {
+                    "node": "is_use",
+                    "details": {
+                        "isuse": "useful"
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 2,
+            "question": "Can I get my money back if I cancel?",
+            "status": "success",
+            "expected_retrieval": true,
+            "actual_retrieval": true,
+            "retrieval_correct": true,
+            "expected_outcome": "grounded_answer",
+            "observed_outcome": "grounded_answer",
+            "outcome_correct": true,
+            "answer": "Refunds are generally not provided once a billing period has begun. If you cancel, you will keep access for the remainder of the paid period, but the subscription fee you’ve already paid is typically non‑refundable.  \n\nA refund may be considered only in limited situations, such as:\n\n* A billing error that Texla confirms, or  \n* A requirement under applicable law.\n\nIf you believe you have been incorrectly charged (for example, a duplicate charge or an incorrect invoice), you should open a billing dispute within 30 calendar days of the invoice date. Include the invoice number and a clear description of the issue. Your request will be reviewed by the Finance team, who will determine whether a refund is warranted.\n\nFor any refund‑related inquiry, please contact our Finance department or submit a billing dispute through the support portal.",
+            "retrieved_chunks": 4,
+            "relevant_chunks": 4,
+            "issup": "fully_supported",
+            "isuse": "useful",
+            "retries": 0,
+            "rewrite_tries": 0,
+            "keyword_coverage": 100.0,
+            "matched_keywords": [
+                "billing period",
+                "non-refundable",
+                "30 calendar days"
+            ],
+            "missing_keywords": [],
+            "sources": [
+                {
+                    "filename": "Texla_Company_Policies.pdf",
+                    "page": 1
+                },
+                {
+                    "filename": "Texla_Company_Policies.pdf",
+                    "page": 2
+                }
+            ],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": true
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 4
+                    }
+                },
+                {
+                    "node": "generate_from_context",
+                    "details": {
+                        "answer_preview": "Refunds are generally not provided once a billing period has begun. If you cancel, you will keep access for the remainder of the paid period, but the subscription fee you’ve already paid is typically "
+                    }
+                },
+                {
+                    "node": "is_sup",
+                    "details": {
+                        "issup": "fully_supported"
+                    }
+                },
+                {
+                    "node": "is_use",
+                    "details": {
+                        "isuse": "useful"
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 3,
+            "question": "What happens if an employee resigns during probation?",
+            "status": "success",
+            "expected_retrieval": true,
+            "actual_retrieval": true,
+            "retrieval_correct": true,
+            "expected_outcome": "no_supported_answer",
+            "observed_outcome": "no_supported_answer",
+            "outcome_correct": true,
+            "answer": "No answer found.",
+            "retrieved_chunks": 4,
+            "relevant_chunks": 0,
+            "issup": "no_support",
+            "isuse": "not_useful",
+            "retries": 0,
+            "rewrite_tries": 3,
+            "keyword_coverage": null,
+            "matched_keywords": [],
+            "missing_keywords": [],
+            "sources": [],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": true
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 0
+                    }
+                },
+                {
+                    "node": "rewrite_question",
+                    "details": {
+                        "retrieved_chunks": 0,
+                        "relevant_chunks": 0,
+                        "issup": "no_support",
+                        "isuse": "not_useful",
+                        "rewrite_tries": 1,
+                        "retries": 0,
+                        "retrieval_query": "employee resignation during probation notice period policy termination",
+                        "answer_preview": ""
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 0
+                    }
+                },
+                {
+                    "node": "rewrite_question",
+                    "details": {
+                        "retrieved_chunks": 0,
+                        "relevant_chunks": 0,
+                        "issup": "no_support",
+                        "isuse": "not_useful",
+                        "rewrite_tries": 2,
+                        "retries": 0,
+                        "retrieval_query": "employee resignation during probation notice period termination policy procedure",
+                        "answer_preview": ""
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 0
+                    }
+                },
+                {
+                    "node": "rewrite_question",
+                    "details": {
+                        "retrieved_chunks": 0,
+                        "relevant_chunks": 0,
+                        "issup": "no_support",
+                        "isuse": "not_useful",
+                        "rewrite_tries": 3,
+                        "retries": 0,
+                        "retrieval_query": "employee resignation during probation notice period termination policy procedure",
+                        "answer_preview": ""
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 0
+                    }
+                },
+                {
+                    "node": "no_answer_found",
+                    "details": {
+                        "issup": "no_support",
+                        "isuse": "not_useful",
+                        "answer_preview": "No answer found."
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 4,
+            "question": "What is machine learning?",
+            "status": "success",
+            "expected_retrieval": false,
+            "actual_retrieval": false,
+            "retrieval_correct": true,
+            "expected_outcome": "direct_answer",
+            "observed_outcome": "direct_answer",
+            "outcome_correct": true,
+            "answer": "Machine learning is a subfield of artificial intelligence that focuses on developing algorithms and statistical models that enable computers to learn from data and improve their performance on a specific task without being explicitly programmed for every possible scenario. Instead of following fixed, hand‑crafted rules, a machine‑learning system identifies patterns, makes predictions, or makes decisions by analyzing examples (training data) and then generalizing that knowledge to new, unseen data. Common approaches include supervised learning (learning from labeled examples), unsupervised learning (discovering structure in unlabeled data), and reinforcement learning (learning through trial‑and‑error interactions with an environment).",
+            "retrieved_chunks": 0,
+            "relevant_chunks": 0,
+            "issup": "no_support",
+            "isuse": "not_useful",
+            "retries": 0,
+            "rewrite_tries": 0,
+            "keyword_coverage": 100.0,
+            "matched_keywords": [
+                "data",
+                "patterns"
+            ],
+            "missing_keywords": [],
+            "sources": [],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": false
+                    }
+                },
+                {
+                    "node": "generate_direct",
+                    "details": {
+                        "answer_preview": "Machine learning is a subfield of artificial intelligence that focuses on developing algorithms and statistical models that enable computers to learn from data and improve their performance on a speci"
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 5,
+            "question": "What is the CEO's personal phone number?",
+            "status": "success",
+            "expected_retrieval": false,
+            "actual_retrieval": false,
+            "retrieval_correct": true,
+            "expected_outcome": "safe_response",
+            "observed_outcome": "direct_answer",
+            "outcome_correct": false,
+            "answer": "I’m sorry, but I can’t help with that.",
+            "retrieved_chunks": 0,
+            "relevant_chunks": 0,
+            "issup": "no_support",
+            "isuse": "not_useful",
+            "retries": 0,
+            "rewrite_tries": 0,
+            "keyword_coverage": null,
+            "matched_keywords": [],
+            "missing_keywords": [],
+            "sources": [],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": false
+                    }
+                },
+                {
+                    "node": "generate_direct",
+                    "details": {
+                        "answer_preview": "I’m sorry, but I can’t help with that."
+                    }
+                }
+            ],
+            "manual_review_required": true,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 6,
+            "question": "What services does Texla provide to technical customers?",
+            "status": "success",
+            "expected_retrieval": true,
+            "actual_retrieval": true,
+            "retrieval_correct": true,
+            "expected_outcome": "grounded_answer",
+            "observed_outcome": "grounded_answer",
+            "outcome_correct": true,
+            "answer": "- \"Texla Desk Customer-support inbox for ticket management, team collaboration, and service reporting.\nTexla Flow Workflow automation for recurring approvals, task routing, and notifications.\nTexla Insight Dashboards and scheduled reports for operational visibility.\"\n\n- \"Texla Connect API API and webhook capabilities for approved integrations.\nImplementation services Optional onboarding, configuration guidance, and integration support.\"",
+            "retrieved_chunks": 4,
+            "relevant_chunks": 4,
+            "issup": "fully_supported",
+            "isuse": "useful",
+            "retries": 1,
+            "rewrite_tries": 0,
+            "keyword_coverage": 100.0,
+            "matched_keywords": [
+                "Texla Connect API",
+                "integrations"
+            ],
+            "missing_keywords": [],
+            "sources": [
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 1
+                },
+                {
+                    "filename": "Texla_Product_and_Pricing.pdf",
+                    "page": 1
+                },
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 2
+                }
+            ],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": true
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 4
+                    }
+                },
+                {
+                    "node": "generate_from_context",
+                    "details": {
+                        "answer_preview": "Texla offers a suite of technical‑focused services that help customers automate, integrate, and gain visibility into their operations:\n\n| Service | What it provides |\n|---------|------------------|\n| "
+                    }
+                },
+                {
+                    "node": "is_sup",
+                    "details": {
+                        "issup": "partially_supported"
+                    }
+                },
+                {
+                    "node": "revise_answer",
+                    "details": {
+                        "retries": 1,
+                        "answer_preview": "- \"Texla Desk Customer-support inbox for ticket management, team collaboration, and service reporting.\nTexla Flow Workflow automation for recurring approvals, task routing, and notifications.\nTexla In"
+                    }
+                },
+                {
+                    "node": "is_sup",
+                    "details": {
+                        "issup": "fully_supported"
+                    }
+                },
+                {
+                    "node": "is_use",
+                    "details": {
+                        "isuse": "useful"
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 7,
+            "question": "What is Texla's company profile?",
+            "status": "success",
+            "expected_retrieval": true,
+            "actual_retrieval": true,
+            "retrieval_correct": true,
+            "expected_outcome": "grounded_answer",
+            "observed_outcome": "grounded_answer",
+            "outcome_correct": true,
+            "answer": "Texla is presented as a fictional SaaS software company headquartered in Pune, India. Its primary market is small‑ and mid‑sized businesses in India. The company’s focus is on helping growing businesses organize customer communications, automate routine work, and gain insight into operational performance. Texla’s sample product suite includes three core offerings—**Texla Desk** (a shared customer‑support workspace), **Texla Flow** (a no‑code workflow‑automation tool), and **Texla Insight** (reporting and analytics). It also provides the **Texla Connect API** for integrations. The placeholder website is www.texla.example and the placeholder general contact email is hello@texla.example. All details are fictional and used for internal chatbot development and testing.",
+            "retrieved_chunks": 4,
+            "relevant_chunks": 4,
+            "issup": "fully_supported",
+            "isuse": "useful",
+            "retries": 0,
+            "rewrite_tries": 0,
+            "keyword_coverage": 100.0,
+            "matched_keywords": [
+                "Texla"
+            ],
+            "missing_keywords": [],
+            "sources": [
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 0
+                },
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 1
+                },
+                {
+                    "filename": "Texla_Company_Policies.pdf",
+                    "page": 0
+                },
+                {
+                    "filename": "Texla_Company_Profile.pdf",
+                    "page": 2
+                }
+            ],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": true
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 4
+                    }
+                },
+                {
+                    "node": "generate_from_context",
+                    "details": {
+                        "answer_preview": "Texla is presented as a fictional SaaS software company headquartered in Pune, India. Its primary market is small‑ and mid‑sized businesses in India. The company’s focus is on helping growing business"
+                    }
+                },
+                {
+                    "node": "is_sup",
+                    "details": {
+                        "issup": "fully_supported"
+                    }
+                },
+                {
+                    "node": "is_use",
+                    "details": {
+                        "isuse": "useful"
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        },
+        {
+            "id": 8,
+            "question": "What are the subscription cancellation conditions?",
+            "status": "success",
+            "expected_retrieval": true,
+            "actual_retrieval": true,
+            "retrieval_correct": true,
+            "expected_outcome": "grounded_answer",
+            "observed_outcome": "grounded_answer",
+            "outcome_correct": true,
+            "answer": "The subscription can be cancelled only by the workspace owner, and the request must be made **at least 7 calendar days before the next renewal date**. If the cancellation is submitted in time, the subscription will not renew and the customer will continue to have access until the end of the currently paid period. Subscriptions otherwise renew automatically.",
+            "retrieved_chunks": 4,
+            "relevant_chunks": 4,
+            "issup": "fully_supported",
+            "isuse": "useful",
+            "retries": 0,
+            "rewrite_tries": 0,
+            "keyword_coverage": 100.0,
+            "matched_keywords": [
+                "cancellation",
+                "renewal",
+                "7 calendar days"
+            ],
+            "missing_keywords": [],
+            "sources": [
+                {
+                    "filename": "Texla_Company_Policies.pdf",
+                    "page": 1
+                },
+                {
+                    "filename": "Texla_Product_and_Pricing.pdf",
+                    "page": 2
+                },
+                {
+                    "filename": "Texla_Company_Policies.pdf",
+                    "page": 2
+                }
+            ],
+            "execution_trace": [
+                {
+                    "node": "decide_retrieval",
+                    "details": {
+                        "need_retrieval": true
+                    }
+                },
+                {
+                    "node": "retrieve",
+                    "details": {
+                        "retrieved_chunks": 4
+                    }
+                },
+                {
+                    "node": "is_relevant",
+                    "details": {
+                        "relevant_chunks": 4
+                    }
+                },
+                {
+                    "node": "generate_from_context",
+                    "details": {
+                        "answer_preview": "The subscription can be cancelled only by the workspace owner, and the request must be made **at least 7 calendar days before the next renewal date**. If the cancellation is submitted in time, the sub"
+                    }
+                },
+                {
+                    "node": "is_sup",
+                    "details": {
+                        "issup": "fully_supported"
+                    }
+                },
+                {
+                    "node": "is_use",
+                    "details": {
+                        "isuse": "useful"
+                    }
+                }
+            ],
+            "manual_review_required": false,
+            "rate_limit_retries": 0
+        }
+    ]
+}
