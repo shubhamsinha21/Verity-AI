@@ -49,9 +49,7 @@
 
 - There should never be infinite loops, rather a max-iteration
 
-## Implementation
-
-Step-1:
+**Note**
 
 - we are using FAISS as vector db for demonstration purpose.
 - for production, we will use pinecone, etc
