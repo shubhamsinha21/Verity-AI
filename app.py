@@ -251,25 +251,25 @@ with st.sidebar:
     pdf_files = list(DOCUMENTS_DIR.glob("*.pdf"))
 
     st.markdown("""
-    <div class="hero">
-        <div class="status-pill">● SYSTEM READY</div>
+<div class="hero">
+    <div class="status-pill">● SYSTEM READY</div>
 
-        <div style="font-size:13px; color:#C7D2FE;
-                    font-weight:700; letter-spacing:2px;
-                    margin-top:18px;">
-            NEXUS · SELF-RAG DOCUMENT ASSISTANT
-        </div>
-
-        <div class="hero-title" style="margin-top:10px;">
-            Intelligence, grounded in your documents.
-        </div>
-
-        <div class="hero-subtitle">
-            Retrieve relevant knowledge. Verify every answer.
-            Explore the intelligence behind every response.
-        </div>
+    <div style="font-size:13px; color:#C7D2FE;
+                font-weight:700; letter-spacing:2px;
+                margin-top:18px;">
+        NEXUS · SELF-RAG DOCUMENT ASSISTANT
     </div>
-    """, unsafe_allow_html=True)
+
+    <div class="hero-title" style="margin-top:10px;">
+        Intelligence, grounded in your documents.
+    </div>
+
+    <div class="hero-subtitle">
+        Retrieve relevant knowledge. Verify every answer.
+        Explore the intelligence behind every response.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
     for pdf in pdf_files:
         st.markdown(f"📄 `{pdf.name}`")
