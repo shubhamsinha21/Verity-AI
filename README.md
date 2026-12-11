@@ -12,6 +12,8 @@ The project is an AI engineering concept showcase focused on building observable
 
 ![Verity AI Application UI](images/UI.png)
 
+![Verity AI Analytics UI](images/Analytics-UI.png)
+
 Verity AI provides an interactive interface for asking questions about company documents while making the underlying retrieval and evaluation workflow visible.
 
 ---
