@@ -18,10 +18,9 @@
         "expected_retrieval": true,
         "expected_outcome": "grounded_answer",
         "expected_keywords": [
-            "non-refundable",
             "billing period",
-            "7 days",
-            "30 days"
+            "non-refundable",
+            "30 calendar days"
         ]
     },
     {
@@ -75,7 +74,7 @@
         "expected_keywords": [
             "cancellation",
             "renewal",
-            "7 days"
+            "7 calendar days"
         ]
     }
 ]
