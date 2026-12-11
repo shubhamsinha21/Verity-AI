@@ -11,7 +11,7 @@ from backend.config import DOCUMENTS_DIR
 # ============================================================
 
 st.set_page_config(
-    page_title="NEXUS | Self-RAG Document Assistant",
+    page_title="Verity AI | Self-RAG Document Assistant",
     page_icon="🧠",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -102,7 +102,7 @@ h1, h2, h3 {
 }
 
 /* Custom cards */
-.nexus-card {
+.verity-card {
     background: linear-gradient(
         145deg,
         rgba(25, 38, 68, 0.96),
@@ -235,7 +235,7 @@ with st.sidebar:
     <div style="padding: 8px 0 16px 0;">
         <div style="font-size:28px; font-weight:850;
                     color:#A5B4FC; letter-spacing:1px;">
-            🧠 NEXUS
+            🧠 VERITY AI
         </div>
         <div style="font-size:11px; font-weight:700;
                     color:#CBD5E1; letter-spacing:1.2px;">
@@ -257,7 +257,7 @@ with st.sidebar:
     <div style="font-size:13px; color:#C7D2FE;
                 font-weight:700; letter-spacing:2px;
                 margin-top:18px;">
-        NEXUS · SELF-RAG DOCUMENT ASSISTANT
+        VERITY AI · SELF-RAG DOCUMENT ASSISTANT
     </div>
 
     <div class="hero-title" style="margin-top:10px;">
@@ -303,7 +303,7 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("NEXUS · Self-RAG Concept Showcase")
+    st.caption("Verity AI · Self-RAG Concept Showcase")
 
 
 # ============================================================
@@ -747,7 +747,7 @@ if not st.session_state.messages:
 
             st.markdown(
                 f"""
-                <div class="nexus-card"
+                <div class="verity-card"
                      style="min-height:120px;">
                     <div style="color:#a5b4fc;font-size:12px;">
                         TRY ASKING
